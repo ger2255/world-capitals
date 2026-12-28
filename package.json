@@ -1,0 +1,19 @@
+{
+  "name": "world-capitals",
+  "version": "1.0.0",
+  "private": true,
+  "description": "מסביב לעולם – אתגר המדינות והבירות",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node tools/serve.mjs",
+    "validate": "node tools/validate-data.mjs",
+    "precache": "node tools/update-precache.mjs",
+    "test": "node tools/validate-data.mjs && node --test tests/unit.test.mjs",
+    "test:e2e": "node tests/e2e.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>מסביב לעולם – אתגר המדינות והבירות</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="משחק גיאוגרפיה בעברית: מדינות, ערי בירה ודגלים מכל העולם.">
+  <meta name="theme-color" content="#0a2a4f">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-capital" viewBox="0 0 24 24"><path d="M3 21h18M5 21v-9m14 9v-9M9.5 21v-9m5 9v-9M3 12h18L12 5zM12 5V2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.4 7-12a7 7 0 1 0-14 0c0 5.6 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 22V3m0 1c5-3 8 3 14 0v10c-6 3-9-3-14 0"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15m6-12v15"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.500l-2 5-5 2 2-5z"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 5H4c0 4 1 5 3 5m10-5h3c0 4-1 5-3 5m-5 5v4m-4 2h8"/></symbol>
+      <symbol id="i-stats" viewBox="0 0 24 24"><path d="M4 21V11m5.5 10V4M15 21v-8m5 8V7"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 17v.01"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M3 7h10m4 0h4M3 17h4m4 0h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4.5 4.500L19 7"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16.5 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM17 9.500l5 5m0-5l-5 5"/></symbol>
+    </defs>
+  </svg>
+
+  <main id="app">
+    <section class="screen" id="screen-loading">
+      <p class="loading" id="loading-text" role="status">טוענים את המפה…</p>
+      <button class="btn btn-primary" id="retry" type="button" hidden>לנסות שוב</button>
+    </section>
+
+    <!-- 1. Main menu -->
+    <section class="screen" id="screen-menu" hidden>
+      <header class="hero">
+        <svg class="hero-globe" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="190"/>
+          <ellipse cx="200" cy="200" rx="135" ry="190"/><ellipse cx="200" cy="200" rx="60" ry="190"/>
+          <path d="M10 200h380M36 105h328M36 295h328M88 47h224M88 353h224"/>
+          <path class="route" d="M75 265Q160 60 325 140"/>
+          <circle class="stop" cx="75" cy="265" r="7"/><circle class="stop" cx="325" cy="140" r="7"/>
+        </svg>
+        <div class="hero-text">
+          <h1 tabindex="-1">🌍 מסביב לעולם</h1>
+          <p class="subtitle">עד כמה אתם מכירים את העולם?</p>
+          <button class="btn btn-accent btn-large" type="button" data-go="modes">בואו נתחיל</button>
+        </div>
+      </header>
+
+      <dl class="tiles" id="menu-stats"></dl>
+
+      <h2 class="section-title">בחרו אתגר</h2>
+      <div class="mode-grid" id="menu-modes"></div>
+
+      <nav class="menu-links" aria-label="עוד במשחק">
+        <button class="btn btn-quiet" type="button" data-go="instructions"><svg class="icon"><use href="#i-help"/></svg>הוראות</button>
+        <button class="btn btn-quiet" type="button" data-go="stats"><svg class="icon"><use href="#i-stats"/></svg>סטטיסטיקה</button>
+        <button class="btn btn-quiet" type="button" data-go="achievements"><svg class="icon"><use href="#i-trophy"/></svg>הישגים</button>
+        <button class="btn btn-quiet" type="button" data-go="settings"><svg class="icon"><use href="#i-settings"/></svg>הגדרות</button>
+      </nav>
+    </section>
+
+    <!-- 2. Mode selection -->
+    <section class="screen narrow" id="screen-modes" hidden>
+      <header class="bar"><button class="icon-btn" type="button" data-back aria-label="חזרה"><svg class="icon"><use href="#i-back"/></svg></button><h1 tabindex="-1">במה משחקים?</h1></header>
+      <div class="choice-list" id="mode-list"></div>
+    </section>
+
+    <!-- 2b. Continent selection -->
+    <section class="screen narrow" id="screen-continent" hidden>
+      <header class="bar"><button class="icon-btn" type="button" data-back aria-label="חזרה"><svg class="icon"><use href="#i-back"/></svg></button><h1 tabindex="-1">לאיזו יבשת נוסעים?</h1></header>
+      <div class="continent-grid" id="continent-list"></div>
+    </section>
+
+    <!-- 3. Difficulty -->
+    <section class="screen narrow" id="screen-difficulty" hidden>
+      <header class="bar"><button class="icon-btn" type="button" data-back aria-label="חזרה"><svg class="icon"><use href="#i-back"/></svg></button><h1 tabindex="-1">בחרו רמת קושי</h1></header>
+      <p class="lead" id="difficulty-context"></p>
+      <div class="choice-list" id="difficulty-list"></div>
+    </section>
+
+    <!-- 4 + 5. Gameplay and answer feedback -->
+    <section class="screen game" id="screen-game" hidden>
+      <header class="game-bar">
+        <button class="icon-btn" type="button" id="quit" aria-label="יציאה מהמשחק"><svg class="icon"><use href="#i-close"/></svg></button>
+        <div class="game-facts">
+          <p id="game-progress"></p>
+          <p class="timer" id="game-timer" role="timer" hidden><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg><bdi id="game-time">60</bdi></p>
+          <p>רצף <strong id="game-streak">0</strong></p>
+          <p class="score">ניקוד <strong id="game-score">0</strong><span class="score-pop" id="score-pop" aria-hidden="true"></span></p>
+        </div>
+        <button class="icon-btn" type="button" id="quick-sound"><svg class="icon"><use href="#i-mute"/></svg></button>
+      </header>
+      <div class="track" aria-hidden="true"><div class="track-fill" id="game-track"></div></div>
+
+      <div class="question" id="question-card">
+        <h1 id="question-text" tabindex="-1"></h1>
+        <p class="question-subject" id="question-subject"></p>
+        <img class="question-flag" id="question-flag" alt="הדגל שצריך לזהות" width="320" height="240" hidden>
+      </div>
+
+      <div class="answers" id="answers" role="group" aria-labelledby="question-text"></div>
+
+      <div class="feedback" id="feedback" hidden>
+        <div class="feedback-body" id="feedback-body"></div>
+        <button class="btn btn-primary btn-large" type="button" id="next">לשאלה הבאה</button>
+      </div>
+      <p class="visually-hidden" id="announcer" role="status"></p>
+    </section>
+
+    <!-- 6. Results -->
+    <section class="screen narrow" id="screen-results" hidden>
+      <div class="results-head">
+        <h1 tabindex="-1" id="results-title"></h1>
+        <p class="lead" id="results-context"></p>
+        <p class="final-score"><strong id="results-score"></strong><span>נקודות</span></p>
+        <ul class="news" id="results-news"></ul>
+      </div>
+      <dl class="tiles tiles-3" id="results-stats"></dl>
+      <div class="actions">
+        <button class="btn btn-primary btn-large" type="button" id="play-again">לשחק שוב</button>
+        <button class="btn btn-quiet" type="button" data-go="modes">אתגר אחר</button>
+        <button class="btn btn-quiet" type="button" data-go="menu">לתפריט הראשי</button>
+      </div>
+      <div id="results-mistakes"></div>
+    </section>
+
+    <!-- 7. Statistics -->
+    <section class="screen narrow" id="screen-stats" hidden>
+      <header class="bar"><button class="icon-btn" type="button" data-back aria-label="חזרה"><svg class="icon"><use href="#i-back"/></svg></button><h1 tabindex="-1">הסטטיסטיקה שלי</h1></header>
+      <dl class="tiles tiles-wide" id="stats-list"></dl>
+      <p class="hint" id="stats-hint"></p>
+    </section>
+
+    <!-- 8. Achievements -->
+    <section class="screen narrow" id="screen-achievements" hidden>
+      <header class="bar"><button class="icon-btn" type="button" data-back aria-label="חזרה"><svg class="icon"><use href="#i-back"/></svg></button><h1 tabindex="-1">הישגים</h1></header>
+      <p class="lead">כל הישג הוא חותמת בדרכון שלכם.</p>
+      <ul class="stamps" id="achievement-list"></ul>
+    </section>
+
+    <!-- 9. Instructions -->
+    <section class="screen narrow" id="screen-instructions" hidden>
+      <header class="bar"><button class="icon-btn" type="button" data-back aria-label="חזרה"><svg class="icon"><use href="#i-back"/></svg></button><h1 tabindex="-1">איך משחקים?</h1></header>
+      <div class="panel prose">
+        <h2>מהלך המשחק</h2>
+        <p>בוחרים אתגר ורמת קושי. לכל שאלה ארבע תשובות, ורק אחת מהן נכונה. אחרי כל תשובה תראו אם צדקתם, ותקבלו עובדה קצרה על המדינה.</p>
+        <p>משחק רגיל נמשך 10 שאלות. באתגר 60 שניות עונים על כמה שיותר שאלות עד שהזמן נגמר. שם השאלה הבאה מופיעה לבד, ואפשר גם ללחוץ כדי להתקדם מיד.</p>
+        <h2>ניקוד</h2>
+        <table>
+          <tbody>
+            <tr><th scope="row">תשובה נכונה</th><td>10 נקודות</td></tr>
+            <tr><th scope="row">3 תשובות נכונות ברצף</th><td>בונוס של 5 נקודות</td></tr>
+            <tr><th scope="row">5 תשובות נכונות ברצף</th><td>בונוס של 10 נקודות</td></tr>
+            <tr><th scope="row">טעות</th><td>0 נקודות, והרצף מתאפס</td></tr>
+          </tbody>
+        </table>
+        <p>כל בונוס ניתן פעם אחת בכל רצף.</p>
+        <h2>רמות קושי</h2>
+        <p>ברמה קלה מופיעות מדינות מוכרות. ברמות הגבוהות יותר מצטרפות מדינות ובירות מוכרות פחות. ביבשות קטנות מופיעות לפעמים גם מדינות מרמה סמוכה, כדי שיהיו מספיק שאלות.</p>
+        <h2>מקלדת</h2>
+        <p>אפשר לענות במקשים 1 עד 4, ולעבור לשאלה הבאה במקש Enter.</p>
+      </div>
+    </section>
+
+    <!-- 10. Settings -->
+    <section class="screen narrow" id="screen-settings" hidden>
+      <header class="bar"><button class="icon-btn" type="button" data-back aria-label="חזרה"><svg class="icon"><use href="#i-back"/></svg></button><h1 tabindex="-1">הגדרות</h1></header>
+      <div class="panel">
+        <h2>צלילים</h2>
+        <label class="switch-row"><span><strong>צלילי משחק</strong><small>תשובות, הישגים וסיום משחק</small></span><input type="checkbox" role="switch" id="set-gameSounds"></label>
+        <label class="switch-row"><span><strong>צלילי כפתורים</strong><small>נקישה קלה בכל לחיצה</small></span><input type="checkbox" role="switch" id="set-buttonSounds"></label>
+      </div>
+      <div class="panel">
+        <h2>אפליקציה</h2>
+        <p id="offline-status"></p>
+        <button class="btn btn-primary" type="button" id="install" hidden>התקנת המשחק במכשיר</button>
+      </div>
+      <div class="panel">
+        <h2>נתוני שחקן</h2>
+        <p>הנתונים נשמרים רק בדפדפן הזה ולא נשלחים לשום מקום.</p>
+        <button class="btn btn-danger" type="button" id="reset">איפוס הסטטיסטיקה</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">המשחק נוצר באמצעות <bdi>Claude Code</bdi> על פי הנחיות של גרשון רביד.</footer>
+
+  <div class="toasts" id="toasts" role="status"></div>
+
+  <dialog id="quit-dialog" aria-labelledby="quit-title">
+    <h2 id="quit-title">לצאת מהמשחק?</h2>
+    <p>המשחק הזה לא ייספר ולא ייכנס לשיאים. התשובות שכבר עניתם נשמרו בסטטיסטיקה.</p>
+    <form method="dialog" class="actions"><button class="btn btn-primary" value="stay" autofocus>להמשיך לשחק</button><button class="btn btn-danger" value="confirm">לצאת</button></form>
+  </dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">לאפס את הסטטיסטיקה?</h2>
+    <p>כל השיאים, הנתונים וההישגים יימחקו. אי אפשר לבטל את הפעולה.</p>
+    <form method="dialog" class="actions"><button class="btn btn-primary" value="stay" autofocus>ביטול</button><button class="btn btn-danger" value="confirm">לאפס</button></form>
+  </dialog>
+
+  <noscript>כדי לשחק צריך להפעיל JavaScript בדפדפן.</noscript>
+  <script>
+    // Modules cannot load from file://, so explain instead of showing a blank page.
+    if (location.protocol === 'file:') {
+      document.getElementById('loading-text').textContent =
+        'המשחק צריך לרוץ דרך שרת. הפעילו npm start בתיקיית המשחק ופתחו את הכתובת http://localhost:8080';
+    }
+  </script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+/* The base styles are for a phone in portrait. This file adapts them. */
+
+/* The globe sits behind the title on phones, so its route would cross the text */
+@media (max-width: 599px) {
+  .hero-globe :is(.route, .stop) { display: none; }
+  .tiles-wide .tile:last-child { grid-column: 1 / -1; }
+}
+
+/* Very narrow phones */
+@media (max-width: 359px) {
+  .hero h1 { font-size: 1.9rem; }
+  .menu-links .btn { padding-inline: 8px; }
+  .question-subject { font-size: 1.65rem; }
+  .game-facts { gap: 0 12px; font-size: 0.95rem; }
+  .tiles-3 .tile { padding-inline: 9px; }
+  .tiles-3 dd { font-size: 1.05rem; }
+}
+
+/* Short portrait phones: keep the question and all answers on one screen */
+@media (max-height: 700px) and (max-width: 599px) {
+  .question { min-height: 116px; padding: 14px; margin: 10px 0; }
+  .question-flag { height: 23vh; margin-top: 4px; }
+  .answers { gap: 8px; }
+  .answer { min-height: 52px; padding-block: 6px; }
+}
+
+/* Large phones in landscape, tablets */
+@media (min-width: 600px) {
+  .tiles { grid-template-columns: repeat(4, 1fr); }
+  .tiles-3, .tiles-wide { grid-template-columns: repeat(3, 1fr); }
+  .mode-grid { grid-template-columns: repeat(2, 1fr); }
+  .mode-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .menu-links { grid-template-columns: repeat(4, 1fr); }
+  .continent-grid { grid-template-columns: repeat(3, 1fr); }
+  .answers { grid-template-columns: repeat(2, 1fr); }
+  .hero { padding: 40px; }
+  .hero h1 { font-size: 3rem; }
+  .hero-globe { inset-inline-end: -40px; width: 400px; }
+  .feedback-flag { width: 112px; height: 84px; }
+  .feedback .btn { justify-self: start; }
+}
+
+/* Phone in landscape: question beside the answers */
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 560px) {
+  .game { max-width: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 16px; align-items: start; }
+  .game-bar, .game > .track, .feedback { grid-column: 1 / -1; }
+  .question { min-height: 200px; margin-block: 10px; padding: 14px; }
+  .question-flag { height: 38vh; }
+  .answers { grid-template-columns: 1fr; margin-top: 10px; gap: 8px; }
+  .answer { min-height: 46px; padding-block: 5px; }
+}
+
+/* Desktop */
+@media (min-width: 960px) {
+  #app { padding-block: 28px 40px; }
+  .hero { min-height: 320px; padding: 48px 56px; }
+  .hero h1 { font-size: 3.6rem; }
+  .hero-globe { inset-inline-end: 30px; width: 440px; }
+  .mode-grid { grid-template-columns: repeat(6, 1fr); }
+  .mode-card { grid-column: span 2; padding: 22px; }
+  .mode-card:nth-child(4), .mode-card:nth-child(5):last-child { grid-column: span 3; }
+  .question { min-height: 220px; }
+  .question-subject { font-size: 2.6rem; }
+}
