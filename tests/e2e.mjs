@@ -286,6 +286,12 @@ for (const [width, height] of [[320, 568], [360, 640], [390, 844], [768, 1024], 
       await page.click(`#screen-${screen} [data-back]`);
       await page.waitForSelector('#screen-menu:not([hidden])');
     }
+    await page.click('.site-footer [data-go=notice]');
+    assert.ok(await page.isVisible('#screen-notice'));
+    assert.ok(!(await page.isVisible('.trial-line')));
+    await verify('notice');
+    await page.click('#screen-notice [data-back]');
+    await page.waitForSelector('#screen-menu:not([hidden])');
     await page.click('#menu-modes [data-mode=continent]');
     await verify('continent');
     await page.click('[data-continent="אפריקה"]');

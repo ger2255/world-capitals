@@ -169,6 +169,8 @@
         <p>כל בונוס ניתן פעם אחת בכל רצף.</p>
         <h2>רמות קושי</h2>
         <p>ברמה קלה מופיעות מדינות מוכרות. ברמות הגבוהות יותר מצטרפות מדינות ובירות מוכרות פחות. ביבשות קטנות מופיעות לפעמים גם מדינות מרמה סמוכה, כדי שיהיו מספיק שאלות.</p>
+        <h2>אילו מדינות מופיעות?</h2>
+        <p>194 מדינות: 193 החברות באו״ם וקריית הוותיקן. קריית הוותיקן אינה חברה באו״ם, והכללתה היא בחירת עריכה. קוסובו, טאיוואן ופלסטין אינן כלולות, וגם זו בחירת עריכה ולא הבעת עמדה מדינית.</p>
         <h2>מקלדת</h2>
         <p>אפשר לענות במקשים 1 עד 4, ולעבור לשאלה הבאה במקש Enter.</p>
       </div>
@@ -189,13 +191,26 @@
       </div>
       <div class="panel">
         <h2>נתוני שחקן</h2>
-        <p>הנתונים נשמרים רק בדפדפן הזה ולא נשלחים לשום מקום.</p>
+        <p>נתוני המשחק נשמרים רק בדפדפן הזה ולא נשלחים לשום מקום. האתר מתארח ב-<bdi>GitHub Pages</bdi>, ששומר את כתובות ה-<bdi>IP</bdi> של המבקרים לצורכי אבטחה.</p>
         <button class="btn btn-danger" type="button" id="reset">איפוס הסטטיסטיקה</button>
+      </div>
+    </section>
+
+    <!-- 11. Trial version notice -->
+    <section class="screen narrow" id="screen-notice" hidden>
+      <header class="bar"><button class="icon-btn" type="button" data-back aria-label="חזרה"><svg class="icon"><use href="#i-back"/></svg></button><h1 tabindex="-1">הבהרה – גרסת ניסיון</h1></header>
+      <div class="panel prose">
+        <p>אפליקציה זו נמצאת בשלבי פיתוח ומוצעת כפי שהיא (<bdi>AS IS</bdi>), למטרות לימוד ובידור בלבד. ייתכנו בה טעויות, אי-דיוקים או מידע שאינו מעודכן, והתוכן לא אושר על ידי גורם רשמי. אין להסתמך עליו כמקור מוסמך.</p>
+        <p>הצגת מדינות, ערי בירה, דגלים וגבולות, או השמטתם, אינה הבעת עמדה מדינית או משפטית.</p>
+        <p>במידה המותרת על פי דין, המפתח לא יישא באחריות לנזק הנובע מהשימוש באפליקציה או מהסתמכות על תוכנה.</p>
+        <h2>מצאתם טעות?</h2>
+        <p>אפשר לדווח בעמוד הפרויקט ב-<bdi>GitHub</bdi>. הדיווח פומבי ודורש חשבון <bdi>GitHub</bdi>.</p>
+        <a class="btn btn-quiet" href="https://github.com/ger2255/world-capitals/issues" target="_blank" rel="noopener noreferrer">דיווח על טעות</a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">המשחק נוצר באמצעות <bdi>Claude Code</bdi> על פי הנחיות של גרשון רביד.</footer>
+  <footer class="site-footer"><p class="trial-line"><button class="btn btn-quiet" type="button" data-go="notice">גרסת ניסיון – ייתכנו טעויות. להבהרה המלאה</button></p>המשחק נוצר באמצעות <bdi>Claude Code</bdi> על פי הנחיות של גרשון רביד.</footer>
 
   <div class="toasts" id="toasts" role="status"></div>
 

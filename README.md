@@ -97,12 +97,15 @@ required ones: `difficulty` (1–3), `capital_quiz`, `flag_quiz`, `note_he`, and
 - **Flag not asked:** Afghanistan, where two flags are in use.
 - **Editorial choices to review:** Jerusalem is asked as Israel's capital, with a note
   that its international status is disputed. Kosovo, Taiwan and the Palestinian
-  territories are not included, because the list follows UN membership.
+  territories are not included. This is an editorial choice, not a consequence of UN
+  membership: Vatican City is included although the Holy See, like Palestine, is a UN
+  non-member observer state. The instructions screen tells players about the selection.
 - Countries on two continents appear once: Russia and Cyprus in Europe; Turkey,
   Kazakhstan and the Caucasus in Asia; Egypt in Africa.
 
 ## Known limitations
 
+- This is a trial version. The footer links to the full notice (`#screen-notice`).
 - Flags are drawn in one 4:3 format, so proportions differ from some official flags.
 - The facts were compared by hand with English Wikipedia in December 2026 (a few also with
   other sources). There is no automatic check, and records such as "largest" can change.

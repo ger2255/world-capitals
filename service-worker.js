@@ -7,7 +7,7 @@
  * new files are therefore never mixed.
  */
 /* generated:start */
-const VERSION = 'f70db7fce026';
+const VERSION = 'd6c435a7f752';
 const PRECACHE = [
   'assets/flags/ad.svg',
   'assets/flags/ae.svg',
