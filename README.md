@@ -4,6 +4,8 @@ A Hebrew (RTL) geography quiz for phone, tablet and desktop: 194 countries, five
 game modes, three levels, local statistics and offline play. Plain HTML, CSS and
 JavaScript modules, with no runtime dependencies and no backend.
 
+**Play:** https://ger2255.github.io/world-capitals/
+
 ## Run
 
 Needs Node.js 20 or later.
@@ -38,6 +40,9 @@ npm run build
 Upload the contents of `dist/` to any static host with HTTPS: Netlify, Cloudflare
 Pages, GitHub Pages, or an ordinary web server. No build command or server settings
 are needed on the host. All paths are relative, so a subfolder also works.
+
+This repository deploys itself: every push to `main` runs the tests and publishes
+`dist/` to GitHub Pages (`.github/workflows/pages.yml`).
 
 After changing any file run `npm run precache` (the build does this too). It updates
 the file list and version in `service-worker.js`; `npm test` fails if it was forgotten.
