@@ -104,7 +104,8 @@ required ones: `difficulty` (1–3), `capital_quiz`, `flag_quiz`, `note_he`, and
 ## Known limitations
 
 - Flags are drawn in one 4:3 format, so proportions differ from some official flags.
-- The facts were written by hand and have no automatic check.
+- The facts were compared by hand with English Wikipedia in December 2026 (a few also with
+  other sources). There is no automatic check, and records such as "largest" can change.
 - Statistics stay in one browser and are lost if its site data is cleared.
 
 ## Credits

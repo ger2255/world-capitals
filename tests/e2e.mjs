@@ -22,6 +22,9 @@ const browser = await playwright[engine].launch(engine === 'chromium' ? { channe
 const problems = [];
 let passed = 0;
 let failed = 0;
+let checkIndex = 0;
+// SHARD=1/3 runs every third test, so the suite can run in parallel parts.
+const [shard, shardCount] = (process.env.SHARD ?? '1/1').split('/').map(Number);
 
 async function open(options = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block', ...options });
@@ -34,6 +37,8 @@ async function open(options = {}) {
   return page;
 }
 async function check(name, run) {
+  const mine = checkIndex++ % shardCount === shard - 1;
+  if (!mine && !name.startsWith('no console errors')) return;
   try {
     await run();
     passed += 1;
